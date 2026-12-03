@@ -2,29 +2,38 @@
 * GREEN BOND FINANCING AND STATE RENEWABLE CAPACITY (2010-2024)
 * Author: Noah Leibowitz
 *
-* Data:       panel_improved.csv (on the Desktop)
+* Data:       data/processed/panel_improved.csv (built by
+*             code/Green_Bonds_EDA_improved.Rmd)
 * Outcomes:   ln_solar_pc, ln_wind_pc  = ln(W per person + 1)
 * Treatment:  gb_solar = green bond proceeds funded in-state solar
 *             gb_wind  = green bond proceeds funded in-state wind
 * Controls:   ln_gdp_pc (ln real GDP per capita), is_rps (RPS in force)
 *
-* All output is saved to the Desktop:
-*   Table_TWFE_Solar.rtf, Table_TWFE_Wind.rtf
-*   cs_event_solar.png, cs_event_wind.png
-*   cs_honestdid_solar.png, cs_honestdid_wind.png
-*   CSDiD_Results.docx, CSDiD_Results.csv
-*   JoE_Final_Analysis.log
+* Output (paths relative to the repository root):
+*   output/TWFE/Table_TWFE_Solar.rtf, Table_TWFE_Wind.rtf
+*   output/CSDiD & Sensitivity/cs_event_solar.png, cs_event_wind.png
+*   output/CSDiD & Sensitivity/cs_honestdid_solar.png, cs_honestdid_wind.png
+*   output/CSDiD & Sensitivity/CSDiD_Results.docx, CSDiD_Results.csv
+*   output/reports/JoE_Final_Analysis.log
 * ==============================================================================
 
 clear all
 set more off
 capture log close
 
-* Work from the Desktop and save everything there
-global DESKTOP "C:/Users/njl119/OneDrive - Case Western Reserve University/Desktop"
-cd "$DESKTOP"
+* Run from the repository root (the folder that holds README.md), e.g.
+*   cd "path/to/JoE-Spring-2026"
+*   do code/JoE_Final_Analysis.do
+* or set the global ROOT to that folder before running this file.
+if "$ROOT" == "" global ROOT "`c(pwd)'"
+cd "$ROOT"
+capture confirm file "$ROOT/data/processed/panel_improved.csv"
+if _rc {
+    display as error "Run this file from the repository root, or set global ROOT to it."
+    exit 601
+}
 
-log using "$DESKTOP/JoE_Final_Analysis.log", replace
+log using "$ROOT/output/reports/JoE_Final_Analysis.log", replace
 
 * Install packages if needed
 foreach pkg in estout drdid csdid honestdid coefplot {
@@ -35,7 +44,7 @@ foreach pkg in estout drdid csdid honestdid coefplot {
 * ------------------------------------------------------------------------------
 * LOAD DATA
 * ------------------------------------------------------------------------------
-import delimited "$DESKTOP/panel_improved.csv", clear varnames(1) case(lower)
+import delimited "$ROOT/data/processed/panel_improved.csv", clear varnames(1) case(lower)
 xtset state_id year
 
 * Treatment x RPS interactions
@@ -87,12 +96,12 @@ local tabopts b(%9.3f) se(%9.3f) star(* 0.10 ** 0.05 *** 0.01) label nonumbers /
     nonotes addnotes("Standard errors in parentheses: robust in (1)-(2), clustered by state in (3)-(4)." ///
                      "* p<0.10, ** p<0.05, *** p<0.01")
 
-esttab s1 s2 s3 s4 using "$DESKTOP/Table_TWFE_Solar.rtf", replace `tabopts' ///
+esttab s1 s2 s3 s4 using "$ROOT/output/TWFE/Table_TWFE_Solar.rtf", replace `tabopts' ///
     keep(gb_solar is_rps solar_rps ln_gdp_pc _cons) ///
     order(gb_solar is_rps solar_rps ln_gdp_pc _cons) ///
     title("TWFE: Green Bond Financing of Solar on ln(Solar W per Capita + 1)")
 
-esttab w1 w2 w3 w4 using "$DESKTOP/Table_TWFE_Wind.rtf", replace `tabopts' ///
+esttab w1 w2 w3 w4 using "$ROOT/output/TWFE/Table_TWFE_Wind.rtf", replace `tabopts' ///
     keep(gb_wind is_rps wind_rps ln_gdp_pc _cons) ///
     order(gb_wind is_rps wind_rps ln_gdp_pc _cons) ///
     title("TWFE: Green Bond Financing of Wind on ln(Wind W per Capita + 1)")
@@ -173,7 +182,7 @@ program define run_cs
     csdid_plot, title("Green Bonds Allocated to `label'") ///
         ytitle("Effect on ln(`label' W per Person + 1)") ///
         xtitle("Years Relative to Treatment")
-    graph export "$DESKTOP/cs_event_`stub'.png", replace width(2000)
+    graph export "$ROOT/output/CSDiD & Sensitivity/cs_event_`stub'.png", replace width(2000)
 
     * Event study used for the pre-trend test and HonestDiD.
     * Leads limited to t = -6 to -2: longer leads rest on only one or two states.
@@ -216,7 +225,7 @@ program define run_cs
         title("HonestDiD Sensitivity: `label'") ///
         xtitle("M (Relative Magnitude of Violation)") ///
         ytitle("95% Robust CI, Average Post-Treatment Effect")
-    graph export "$DESKTOP/cs_honestdid_`stub'.png", replace width(2000)
+    graph export "$ROOT/output/CSDiD & Sensitivity/cs_honestdid_`stub'.png", replace width(2000)
 
     * Breakdown value M-bar on a finer grid (steps of 0.05)
     local mbar = .
@@ -264,7 +273,7 @@ replace Mbar_str      = "See log" if missing(mbar)
 gen str5 Treated_str  = string(n_treated, "%9.0f")
 
 export delimited outcome n_treated att se pval pre_chi2 pre_df pre_p mbar ///
-    using "$DESKTOP/CSDiD_Results.csv", replace
+    using "$ROOT/output/CSDiD & Sensitivity/CSDiD_Results.csv", replace
 
 list outcome ATT_str SE_str Pct_str P_str Pre_str Mbar_str Treated_str, noobs abbrev(12)
 
@@ -299,7 +308,7 @@ putdocx text ("Breakdown M-bar: largest relative-magnitude violation of parallel
     font("Times New Roman", 9)
 putdocx text ("* p<0.10, ** p<0.05, *** p<0.01."), font("Times New Roman", 9)
 
-putdocx save "$DESKTOP/CSDiD_Results.docx", replace
+putdocx save "$ROOT/output/CSDiD & Sensitivity/CSDiD_Results.docx", replace
 restore
 
 log close

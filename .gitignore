@@ -1,4 +1,14 @@
+# R / RStudio
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
+
+# Knitting by-products
+*_cache/
+*_files/
+*.tex
+
+# OS clutter
+.DS_Store
+Thumbs.db

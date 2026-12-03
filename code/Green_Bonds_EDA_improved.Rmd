@@ -14,6 +14,11 @@ params:
 
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
+# Read and write every file relative to the repository root, whether knitting
+# this file from code/ or running chunks interactively in the R project
+repo_root <- if (file.exists("Green Bonds Data.Rproj")) "." else ".."
+knitr::opts_knit$set(root.dir = normalizePath(repo_root))
+
 # Fallback so chunks also run interactively (params only exists when knitting)
 if (!exists("params")) {
   params <- list(nsp_first_year = 2019, include_medium = TRUE, watts_scale = 1e6)
@@ -38,54 +43,54 @@ library(tidyr)
 ```{r}
 
 # Solar Data
-solar_2024 <- read_excel("Solar.xlsx", sheet = "2024")
-solar_2023 <- read_excel("Solar.xlsx", sheet = "2023")
-solar_2022 <- read_excel("Solar.xlsx", sheet = "2022")
-solar_2021 <- read_excel("Solar.xlsx", sheet = "2021")
-solar_2020 <- read_excel("Solar.xlsx", sheet = "2020")
-solar_2019 <- read_excel("Solar.xlsx", sheet = "2019")
-solar_2018 <- read_excel("Solar.xlsx", sheet = "2018")
-solar_2017 <- read_excel("Solar.xlsx", sheet = "2017")
-solar_2016 <- read_excel("Solar.xlsx", sheet = "2016")
-solar_2015 <- read_excel("Solar.xlsx", sheet = "2015")
-solar_2014 <- read_excel("Solar.xlsx", sheet = "2014")
-solar_2013 <- read_excel("Solar.xlsx", sheet = "2013")
+solar_2024 <- read_excel("data/raw/Solar.xlsx", sheet = "2024")
+solar_2023 <- read_excel("data/raw/Solar.xlsx", sheet = "2023")
+solar_2022 <- read_excel("data/raw/Solar.xlsx", sheet = "2022")
+solar_2021 <- read_excel("data/raw/Solar.xlsx", sheet = "2021")
+solar_2020 <- read_excel("data/raw/Solar.xlsx", sheet = "2020")
+solar_2019 <- read_excel("data/raw/Solar.xlsx", sheet = "2019")
+solar_2018 <- read_excel("data/raw/Solar.xlsx", sheet = "2018")
+solar_2017 <- read_excel("data/raw/Solar.xlsx", sheet = "2017")
+solar_2016 <- read_excel("data/raw/Solar.xlsx", sheet = "2016")
+solar_2015 <- read_excel("data/raw/Solar.xlsx", sheet = "2015")
+solar_2014 <- read_excel("data/raw/Solar.xlsx", sheet = "2014")
+solar_2013 <- read_excel("data/raw/Solar.xlsx", sheet = "2013")
 
 # Wind Data
-wind_2024 <- read_excel("Wind.xlsx", sheet = "2024")
-wind_2023 <- read_excel("Wind.xlsx", sheet = "2023")
-wind_2022 <- read_excel("Wind.xlsx", sheet = "2022")
-wind_2021 <- read_excel("Wind.xlsx", sheet = "2021")
-wind_2020 <- read_excel("Wind.xlsx", sheet = "2020")
-wind_2019 <- read_excel("Wind.xlsx", sheet = "2019")
-wind_2018 <- read_excel("Wind.xlsx", sheet = "2018")
-wind_2017 <- read_excel("Wind.xlsx", sheet = "2017")
-wind_2016 <- read_excel("Wind.xlsx", sheet = "2016")
-wind_2015 <- read_excel("Wind.xlsx", sheet = "2015")
-wind_2014 <- read_excel("Wind.xlsx", sheet = "2014")
-wind_2013 <- read_excel("Wind.xlsx", sheet = "2013")
+wind_2024 <- read_excel("data/raw/Wind.xlsx", sheet = "2024")
+wind_2023 <- read_excel("data/raw/Wind.xlsx", sheet = "2023")
+wind_2022 <- read_excel("data/raw/Wind.xlsx", sheet = "2022")
+wind_2021 <- read_excel("data/raw/Wind.xlsx", sheet = "2021")
+wind_2020 <- read_excel("data/raw/Wind.xlsx", sheet = "2020")
+wind_2019 <- read_excel("data/raw/Wind.xlsx", sheet = "2019")
+wind_2018 <- read_excel("data/raw/Wind.xlsx", sheet = "2018")
+wind_2017 <- read_excel("data/raw/Wind.xlsx", sheet = "2017")
+wind_2016 <- read_excel("data/raw/Wind.xlsx", sheet = "2016")
+wind_2015 <- read_excel("data/raw/Wind.xlsx", sheet = "2015")
+wind_2014 <- read_excel("data/raw/Wind.xlsx", sheet = "2014")
+wind_2013 <- read_excel("data/raw/Wind.xlsx", sheet = "2013")
 
 # Green Bond Issuance and RPS Data
-GBI <- read_excel("GB_RPS Hard Code.xlsx")
+GBI <- read_excel("data/raw/GB_RPS Hard Code.xlsx")
 
 # Pre-Trends Wind Data
-pre_wind <- read_csv("Wind Pre.csv")
+pre_wind <- read_csv("data/raw/Wind Pre.csv")
 
 # Pre-Trends Solar Data
-pre_solar <- read_excel("Solar 2010 - 2012.xlsx")
+pre_solar <- read_excel("data/raw/Solar 2010 - 2012.xlsx")
 
 # Real GDP Data 
-gdp_raw <- read_csv("SAGDP1_ALL_AREAS_1997_2025.csv") 
+gdp_raw <- read_csv("data/raw/SAGDP1_ALL_AREAS_1997_2025.csv") 
 
 # State Population Data (2010 - 2020)
 intercensal_raw <- read_excel(
-  "nst-est2020int-pop.xlsx",
+  "data/raw/nst-est2020int-pop.xlsx",
   sheet = 1,
   skip = 3  
 )
 
 # State Population Data (2020 - 2024)
-vintage2024_raw <- read.csv("NST-EST2024-POPCHG2020-2024.csv", stringsAsFactors = FALSE)
+vintage2024_raw <- read.csv("data/raw/NST-EST2024-POPCHG2020-2024.csv", stringsAsFactors = FALSE)
 
 ```
 
@@ -496,13 +501,13 @@ population_long <- state_population_2010_2024 %>%
 # Save outputs
 write.csv(
   state_population_2010_2024, 
-  "state_population_2010_2024_long.csv", 
+  "data/processed/state_population_2010_2024_long.csv", 
   row.names = FALSE
   )
 
 write.csv(
   state_population_wide, 
-  "state_population_2010_2024_wide.csv", 
+  "data/processed/state_population_2010_2024_wide.csv", 
   row.names = FALSE
   )
 
@@ -655,7 +660,7 @@ final_joint_regression_panel <- final_wind_panel_long %>%
 
 # Export final panel data set to a CSV file
 # This is the data set to be used in Stata for our econometric analysis
-write.csv(final_joint_regression_panel, "panel.csv", row.names = FALSE)
+write.csv(final_joint_regression_panel, "data/processed/panel.csv", row.names = FALSE)
 
 ```
 
@@ -666,7 +671,7 @@ write.csv(final_joint_regression_panel, "panel.csv", row.names = FALSE)
 
 # Use-of-proceeds audit of the appendix (Table 6): one row per issuer,
 # with what the proceeds funded and where the projects are located
-gb_uop <- read_csv("green_bond_use_of_proceeds.csv", show_col_types = FALSE) %>%
+gb_uop <- read_csv("data/raw/green_bond_use_of_proceeds.csv", show_col_types = FALSE) %>%
   mutate(state = state.abb[match(state, state.name)])
 
 # 1. Issuances whose proceeds funded solar and/or wind generation
@@ -841,7 +846,7 @@ treatment_vars <- c("is_corporate", "is_public", "gb", "gb_wind", "gb_solar",
 stopifnot(all(sapply(panel_improved_export[treatment_vars],
                      function(x) all(x %in% c(0, 1)))))
 
-write.csv(panel_improved_export, "panel_improved.csv", row.names = FALSE)
+write.csv(panel_improved_export, "data/processed/panel_improved.csv", row.names = FALSE)
 
 ```
 
@@ -984,8 +989,8 @@ plot_timeline <- function(gvar, title, color, file) {
 
 # Wind and Solar Line Charts (treated vs never-treated)
 
-plot_capacity_lines("wind_w_pc",  "g_wind",  "Wind",  "wind_capacity_per_capita_timeline.png")
-plot_capacity_lines("solar_w_pc", "g_solar", "Solar", "solar_capacity_per_capita_timeline.png")
+plot_capacity_lines("wind_w_pc",  "g_wind",  "Wind",  "output/figures/wind_capacity_per_capita_timeline.png")
+plot_capacity_lines("solar_w_pc", "g_solar", "Solar", "output/figures/solar_capacity_per_capita_timeline.png")
 
 ```
 
@@ -994,8 +999,8 @@ plot_capacity_lines("solar_w_pc", "g_solar", "Solar", "solar_capacity_per_capita
 
 # Wind and Solar Maps (labels = technology-specific treated states)
 
-plot_capacity_map("wind_w_pc",  "g_wind",  "Wind",  "wind_map_per_capita.png")
-plot_capacity_map("solar_w_pc", "g_solar", "Solar", "solar_map_per_capita.png")
+plot_capacity_map("wind_w_pc",  "g_wind",  "Wind",  "output/figures/wind_map_per_capita.png")
+plot_capacity_map("solar_w_pc", "g_solar", "Solar", "output/figures/solar_map_per_capita.png")
 
 ```
 
@@ -1006,12 +1011,12 @@ plot_capacity_map("solar_w_pc", "g_solar", "Solar", "solar_map_per_capita.png")
 
 # Main treatment: first green bond funding in-state wind / solar capacity
 plot_timeline("g_wind",  "Green Bond Financing of In-State Wind Capacity by State",
-              "#C07A5A", "wind_treatment_timeline.png")
+              "#C07A5A", "output/figures/wind_treatment_timeline.png")
 plot_timeline("g_solar", "Green Bond Financing of In-State Solar Capacity by State",
-              "#D49A73", "solar_treatment_timeline.png")
+              "#D49A73", "output/figures/solar_treatment_timeline.png")
 
 # Placebo treatment: green bonds funding only non-solar, non-wind uses
 plot_timeline("g_other", "Placebo: Green Bonds Funding Non-Solar, Non-Wind Uses by State",
-              "gray40", "placebo_treatment_timeline.png")
+              "gray40", "output/figures/placebo_treatment_timeline.png")
 
 ```

@@ -24,14 +24,27 @@ capture log close
 * Run from the repository root (the folder that holds README.md), e.g.
 *   cd "path/to/JoE-Spring-2026"
 *   do code/JoE_Final_Analysis.do
-* or set the global ROOT to that folder before running this file.
-if "$ROOT" == "" global ROOT "`c(pwd)'"
-cd "$ROOT"
+* Running from inside code/ also works. Otherwise, set the global ROOT to the
+* repository folder before running this file.
+* The folder is detected again on every run, so a ROOT left over from an
+* earlier run in the same Stata session is not reused by mistake.
+capture confirm file "`c(pwd)'/data/processed/panel_improved.csv"
+if !_rc global ROOT "`c(pwd)'"
+else {
+    capture confirm file "`c(pwd)'/../data/processed/panel_improved.csv"
+    if !_rc {
+        quietly cd ..
+        global ROOT "`c(pwd)'"
+    }
+}
 capture confirm file "$ROOT/data/processed/panel_improved.csv"
 if _rc {
-    display as error "Run this file from the repository root, or set global ROOT to it."
+    display as error "Could not find data/processed/panel_improved.csv."
+    display as error "cd to the repository folder first, or set global ROOT to it."
     exit 601
 }
+cd "$ROOT"
+display as text "Repository folder: $ROOT"
 
 log using "$ROOT/output/reports/JoE_Final_Analysis.log", replace
 

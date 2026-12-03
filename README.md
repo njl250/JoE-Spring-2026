@@ -1,14 +1,12 @@
 # Financing the Transition: State Green Bonds and Renewable Energy Growth
 
-Replication package for a state-level panel study of whether green bond financing increases in-state solar and wind capacity (48 states, 2010–2024).
+Data and code for the co-authored paper *Financing the Transition: State Green Bonds and Renewable Energy Growth* by Noah Leibowitz and Siya Motwani. The paper studies whether green bond financing increases in-state solar and wind capacity, using a state-level panel (48 states, 2010–2024). This repository reproduces every dataset, figure and table in the paper.
 
-> **Status:** Final. The paper is forthcoming in the *Case Western Reserve University Journal of Economics*. A link to the published version will be added here once it is available.
+> **Status:** Accepted for publication in the *Case Western Reserve University Journal of Economics* (forthcoming). A link to the published version will be added here once it is available.
 
-## Authors and contributions
+## Authors
 
 Noah Leibowitz and Siya Motwani, Case Western Reserve University.
-
-The research proposal, data cleaning pipeline and empirical setup were developed jointly. The write-up, model extensions and interpretation in the associated writing sample reflect independent analysis.
 
 ## Repository layout
 

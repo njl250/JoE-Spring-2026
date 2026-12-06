@@ -64,12 +64,6 @@ Run both steps from the repository root.
 
 R packages: `tidyverse` (including `dplyr`, `tidyr`, `ggplot2`), `readxl` and `maps`.
 
-Parameters in the YAML header control robustness choices:
-
-- `nsp_first_year`: first year of the NSP-Minnesota green bond (default 2019)
-- `include_medium`: set to `FALSE` to drop medium-confidence treatment codings
-- `watts_scale`: unit conversion from MW to W per person
-
 **2. Estimate the models (Stata).** From the repository root:
 
 ```stata

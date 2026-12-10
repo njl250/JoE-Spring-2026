@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite the paper below."
+title: "Replication package for: Financing the Transition: State Green Bonds and Renewable Energy Growth"
+type: dataset
+authors:
+  - family-names: Leibowitz
+    given-names: Noah
+    affiliation: Case Western Reserve University
+  - family-names: Motwani
+    given-names: Siya
+    affiliation: Case Western Reserve University
+repository-code: "https://github.com/njl250/JoE-Spring-2026"
+date-released: 2026-12-09
+keywords:
+  - green bonds
+  - renewable energy
+  - difference-in-differences
+  - Callaway and Sant'Anna
+preferred-citation:
+  type: article
+  title: "Financing the Transition: State Green Bonds and Renewable Energy Growth"
+  authors:
+    - family-names: Leibowitz
+      given-names: Noah
+    - family-names: Motwani
+      given-names: Siya
+  journal: "CWRU Journal of Economics"
+  volume: 6
+  start: 1
+  end: 16
+  year: 2026
+  month: 12
+  url: "https://cwrujoe.org"

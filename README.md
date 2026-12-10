@@ -77,4 +77,29 @@ The script installs `estout`, `drdid`, `csdid`, `honestdid` and `coefplot` from 
 
 ## Citation
 
-> Leibowitz, Noah, and Siya Motwani. "Financing the Transition: State Green Bonds and Renewable Energy Growth." *Case Western Reserve University Journal of Economics* 6 (Fall 2026): 1–16.
+GitHub's **Cite this repository** button (right sidebar) gives APA and BibTeX versions of the citation below.
+
+**APA (7th ed.)**
+
+> Leibowitz, N., & Motwani, S. (2026). Financing the transition: State green bonds and renewable energy growth. *CWRU Journal of Economics*, *6*, 1–16. https://cwrujoe.org
+
+**Chicago (author-date)**
+
+> Leibowitz, Noah, and Siya Motwani. 2026. "Financing the Transition: State Green Bonds and Renewable Energy Growth." *CWRU Journal of Economics* 6 (Fall): 1–16.
+
+**BibTeX**
+
+```bibtex
+@article{leibowitz2026financing,
+  author  = {Leibowitz, Noah and Motwani, Siya},
+  title   = {Financing the Transition: State Green Bonds and Renewable Energy Growth},
+  journal = {CWRU Journal of Economics},
+  volume  = {6},
+  pages   = {1--16},
+  year    = {2026},
+  note    = {Fall 2026},
+  url     = {https://cwrujoe.org}
+}
+```
+
+To cite the data and code specifically, cite the paper and add: "Replication files available at https://github.com/njl250/JoE-Spring-2026."

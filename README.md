@@ -2,7 +2,7 @@
 
 Data and code for the co-authored paper *Financing the Transition: State Green Bonds and Renewable Energy Growth* by Noah Leibowitz and Siya Motwani. The paper studies whether green bond financing increases in-state solar and wind capacity, using a state-level panel (48 states, 2010–2024). This repository contains the data and code behind the paper's results.
 
-> **Status:** Accepted for publication in the *Case Western Reserve University Journal of Economics* (forthcoming). A link to the published version will be added here once it is available.
+> **Published** in the *Case Western Reserve University Journal of Economics*, Volume VI (Fall 2026), pp. 1–16. **[Read the paper (PDF)](paper/Leibowitz_Motwani_2026_Financing_the_Transition.pdf)**
 
 ## Authors
 
@@ -12,6 +12,7 @@ Noah Leibowitz and Siya Motwani, Case Western Reserve University.
 
 ```
 .
+├── paper/                             # the published paper (PDF)
 ├── code/
 │   ├── Green_Bonds_EDA_improved.Rmd   # R: cleans raw data, builds the panel, makes EDA figures
 │   └── JoE_Final_Analysis.do          # Stata: TWFE, Callaway–Sant'Anna DiD, HonestDiD
@@ -32,8 +33,9 @@ Noah Leibowitz and Siya Motwani, Case Western Reserve University.
 | File | Contents | Source |
 |---|---|---|
 | `data/raw/Solar.xlsx`, `data/raw/Wind.xlsx` | State solar and wind nameplate capacity, one sheet per year, 2013–2024 | Compiled from [EIA Form 860](https://www.eia.gov/electricity/data/eia860/) (annual files in `data/raw/EIA Form 860 By Year/`) |
-| `data/raw/Solar 2010 - 2012.xlsx`, `data/raw/Wind Pre.csv` | Solar and wind capacity before 2013 | EIA |
-| `data/raw/GB_RPS Hard Code.xlsx` | State green bond issuance and renewable portfolio standard (RPS) timing | Hand-coded by the authors |
+| `data/raw/Wind Pre.csv` | Wind capacity added by state, 2010–2012, scaled to EIA levels using 2013 overlap | [US Wind Turbine Database](https://eerscmap.usgs.gov/uswtdb) (USGS, ACP, LBNL) |
+| `data/raw/Solar 2010 - 2012.xlsx` | Solar capacity added by state, 2010–2012, scaled to EIA levels using 2013 overlap | Lawrence Berkeley National Laboratory capacity and generation by state |
+| `data/raw/GB_RPS Hard Code.xlsx` | State green bond issuance and renewable portfolio standard (RPS) timing | Hand-coded by the authors; RPS dates from [NCSL](https://www.ncsl.org/energy/state-renewable-portfolio-standards-and-goals) |
 | `data/raw/green_bond_use_of_proceeds.csv` | Use of proceeds for each green bond (wind, solar, other), with project location, confidence rating and source link | Hand-coded from issuer disclosures |
 | `data/raw/Green Bond Issuance.xlsx` | Green bond issuance records used to build the hand-coded files | Authors' compilation |
 | `data/raw/SAGDP1_ALL_AREAS_1997_2025.csv` | Real GDP by state | [BEA, SAGDP1](https://apps.bea.gov/regional/downloadzip.htm) |
@@ -75,4 +77,4 @@ The script installs `estout`, `drdid`, `csdid`, `honestdid` and `coefplot` from 
 
 ## Citation
 
-> Leibowitz, Noah, and Siya Motwani. "Financing the Transition: State Green Bonds and Renewable Energy Growth." *Case Western Reserve University Journal of Economics*, forthcoming.
+> Leibowitz, Noah, and Siya Motwani. "Financing the Transition: State Green Bonds and Renewable Energy Growth." *Case Western Reserve University Journal of Economics* 6 (Fall 2026): 1–16.

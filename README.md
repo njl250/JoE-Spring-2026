@@ -4,6 +4,12 @@ Data and code for the co-authored paper *Financing the Transition: State Green B
 
 > **Published** in the *Case Western Reserve University Journal of Economics*, Volume VI (Fall 2026), pp. 1–16. **[Read the paper (PDF)](paper/Leibowitz_Motwani_2026_Financing_the_Transition.pdf)**
 
+**Cite the paper as:**
+
+> Leibowitz, N., & Motwani, S. (2026). Financing the transition: State green bonds and renewable energy growth. *CWRU Journal of Economics*, *6*, 1–16.
+
+Chicago and BibTeX versions are under [Citation](#citation).
+
 ## Authors
 
 Noah Leibowitz and Siya Motwani, Case Western Reserve University.
